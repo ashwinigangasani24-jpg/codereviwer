@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* Base application styling */
+* {
+    font-family: 'Outfit', sans-serif !important;
+}
+
+[data-testid="stAppViewContainer"] {
+    background-color: #0b0c10;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(0, 242, 254, 0.05) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, rgba(255, 8, 68, 0.05) 0, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(79, 172, 254, 0.05) 0, transparent 50%);
+    background-attachment: fixed;
+    color: #c5c6c7;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stSidebar"] {
+    display: none !important;
+}
+
+/* Hide Streamlit collapse button for sidebar */
+[data-testid="collapsedControl"] {
+    display: none !important;
+}
+
+/* Horizontal Radio Button overrides (make them look like sleek pills/tabs) */
+div.row-widget.stRadio > div {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 5px;
+}
+
+div.row-widget.stRadio > div > label {
+    background: rgba(31, 40, 51, 0.8);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+div.row-widget.stRadio > div > label:hover {
+    border-color: rgba(0, 242, 254, 0.8);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+div.row-widget.stRadio > div > label[data-checked="true"] {
+    background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+    color: #0b0c10 !important;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+}
+
+div.row-widget.stRadio > div > label[data-checked="true"] > div {
+    color: #0b0c10 !important;
+}
+
+div.row-widget.stRadio > div > label > div {
+    color: #c5c6c7;
+}
+
+/* Glassmorphism Containers */
+.glass-container {
+    background: rgba(31, 40, 51, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 242, 254, 0.15);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Dashboard Cards */
+.metric-card {
+    background: linear-gradient(145deg, rgba(31, 40, 51, 0.8) 0%, rgba(11, 12, 16, 0.8) 100%);
+    border: 1px solid rgba(255, 8, 68, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    animation: float 6s ease-in-out infinite;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 8, 68, 0.2);
+    border-color: rgba(255, 8, 68, 0.6);
+    animation-play-state: paused;
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #ff0844, #ffb199);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 10px 0;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    color: #66fcf1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    color: #0b0c10;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+    color: #0b0c10;
+}
+
+.stButton > button:active {
+    transform: translateY(0);
+}
+
+/* Text Areas and Inputs */
+.stTextArea > div > div > textarea {
+    background-color: rgba(31, 40, 51, 0.5) !important;
+    border: 1px solid rgba(0, 242, 254, 0.2) !important;
+    color: #e2e8f0 !important;
+    border-radius: 8px !important;
+    font-family: 'Courier New', Courier, monospace !important;
+    font-size: 14px !important;
+    padding: 16px !important;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stTextArea > div > div > textarea:focus {
+    border-color: #00f2fe !important;
+    box-shadow: 0 0 0 2px rgba(0, 242, 254, 0.3) !important;
+}
+
+.stChatInput > div {
+    background-color: rgba(31, 40, 51, 0.8) !important;
+    border: 1px solid rgba(0, 242, 254, 0.2) !important;
+    border-radius: 24px !important;
+}
+
+/* Code Blocks */
+pre {
+    background-color: #0b0c10 !important;
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    border-radius: 8px;
+    padding: 16px;
+    border-left: 4px solid #ff0844;
+}
+
+code {
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace !important;
+}
+
+/* Badges */
+.badge-low { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;}
+.badge-medium { background: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid #eab308; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;}
+.badge-high { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid #f97316; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;}
+.badge-critical { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Hide default streamlit marks */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0b0c10; }
+::-webkit-scrollbar-thumb { background: #1f2833; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #00f2fe; }
